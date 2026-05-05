@@ -61,12 +61,17 @@ _update_prompt_pet_face() {
         case $last_status in
             126) # "Command invoked cannot execute"
                 PROMPT_PET_CURRENT_FACE="ʕಠᴥಠʔ ಠ_ಠ ᶘಠᴥಠᶅ"
-                PROMPT_PET_FAILURE_COUNT=0 
-                PROMPT_PET_HAD_FAILURE_STREAK=0 
+                PROMPT_PET_FAILURE_COUNT=0
+                PROMPT_PET_HAD_FAILURE_STREAK=0
+                ;;
+            130) # Ctrl+C (SIGINT) — intentional, not a mistake
+                PROMPT_PET_CURRENT_FACE="$PROMPT_PET_DEFAULT_FACE"
+                PROMPT_PET_FAILURE_COUNT=0
+                PROMPT_PET_HAD_FAILURE_STREAK=0
                 ;;
             137) # 128 + 9 (SIGKILL / OOM Killer)
                 PROMPT_PET_CURRENT_FACE="[¬º-°]¬"
-                PROMPT_PET_FAILURE_COUNT=0 
+                PROMPT_PET_FAILURE_COUNT=0
                 PROMPT_PET_HAD_FAILURE_STREAK=0
                 ;;
             *) # --- All Other General Failures ---
