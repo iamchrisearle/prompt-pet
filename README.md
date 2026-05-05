@@ -51,6 +51,22 @@ Give your Zsh prompt a personality. A lightweight pet that reacts to your typos 
     source ~/.zshrc
     ```
     
+### Plugin Manager Install (Alternative)
+
+**oh-my-zsh:**
+```zsh
+git clone https://github.com/iamchrisearle/prompt-pet.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/prompt-pet
+```
+Then add `prompt-pet` to the `plugins` array in your `~/.zshrc`:
+```zsh
+plugins=(... prompt-pet)
+```
+
+**zinit:**
+```zsh
+zinit light iamchrisearle/prompt-pet
+```
+
 ### Manual Install (Alternative)
 
 If you don't want to clone, just copy the entire contents of `prompt-pet.zsh` and paste it at the end of your `~/.zshrc`, then configure your `PROMPT` as shown in Step 3.
