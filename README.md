@@ -21,13 +21,13 @@ Give your Zsh prompt a personality. A lightweight pet that reacts to your typos 
 
 1.  **Clone the repository:**
     ```zsh
-    git clone [https://github.com/YOUR_USERNAME/zsh-prompt-pet.git](https://github.com/YOUR_USERNAME/zsh-prompt-pet.git) ~/.zsh-prompt-pet
+    git clone https://github.com/iamchrisearle/prompt-pet.git ~/.prompt-pet
     ```
 
 2.  **Source the file in your `~/.zshrc`:**
     Add this line to the end of your `~/.zshrc` file:
     ```zsh
-    source ~/.zsh-prompt-pet/prompt-pet.zsh
+    source ~/.prompt-pet/prompt-pet.zsh
     ```
 
 3.  **Configure your `PROMPT`:**
