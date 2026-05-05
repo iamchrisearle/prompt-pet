@@ -11,28 +11,44 @@ PROMPT_PET_HAD_FAILURE_STREAK=0
 # This is the variable the prompt will actually display.
 PROMPT_PET_CURRENT_FACE="●‿●"
 
+_PROMPT_PET_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/prompt-pet/pet"
+
+_prompt_pet_save() {
+    mkdir -p "${_PROMPT_PET_CONFIG:h}"
+    echo "$1" > "$_PROMPT_PET_CONFIG"
+}
+
 # 'prompt-pet' command function
 # This function lets users change the default face.
 prompt-pet() {
     case "$1" in
         cat)
             PROMPT_PET_DEFAULT_FACE="=^..^="
+            _prompt_pet_save cat
             echo "Default face set to =^..^="
             ;;
         dog)
             PROMPT_PET_DEFAULT_FACE="ˁ˚ᴥ˚ˀ"
+            _prompt_pet_save dog
             echo "Default face set to ˁ˚ᴥ˚ˀ"
             ;;
         default)
             PROMPT_PET_DEFAULT_FACE="●‿●"
+            _prompt_pet_save default
             echo "Default face set to ●‿●"
             ;;
         *)
             echo "Usage: prompt-pet <cat|dog|default>"
-            return 1 # Zsh functions can return a non-zero status
+            return 1
             ;;
     esac
+    PROMPT_PET_CURRENT_FACE="$PROMPT_PET_DEFAULT_FACE"
 }
+
+# Restore saved pet choice on load
+if [[ -f "$_PROMPT_PET_CONFIG" ]]; then
+    prompt-pet "$(cat "$_PROMPT_PET_CONFIG")" > /dev/null
+fi
 
 # Pre-command hook function
 # This function runs just before the prompt is displayed.
